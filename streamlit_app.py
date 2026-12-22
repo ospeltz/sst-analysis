@@ -116,7 +116,7 @@ def load():
     # calculate the distance to every stop, pick the closest one to the recorded point TODO naive
     out = []
     for i, r in records.iterrows():
-        stops['dist'] = stops.apply(lambda stopr: haversine((r.lat, r.lon), (stopr['stop_lat'], stopr['stop_lon'])), axis=1)
+        stops['dist'] = stops.apply(lambda stopr: haversine((r.lat, r.lon), (stopr['stop_lat'], stopr['stop_lon'])), axis=1)  # noqa: B023
         closest = stops.iloc[np.argmin(stops.dist), :]
         out.append({'stopId': closest.stop_id, 'stopName':closest.stop_name})
     records = pd.concat([records, pd.DataFrame(out)], axis=1)
