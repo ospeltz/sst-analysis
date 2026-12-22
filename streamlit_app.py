@@ -111,7 +111,7 @@ def load():
     pxbyday = records.groupby(['date', 'Route'], as_index=False).sum(numeric_only=True)
 
     # TODO clean this up, lot of outdated stops, split regional stops into other file
-    stops = pd.read_csv('data/stopsfinal.csv')
+    stops = pd.read_csv('stopsfinal.csv')
     # assign a stop name
     # calculate the distance to every stop, pick the closest one to the recorded point TODO naive
     out = []

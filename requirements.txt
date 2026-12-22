@@ -1,0 +1,4 @@
+plotly
+python-dotenv
+haversine
+supabase
